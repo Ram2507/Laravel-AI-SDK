@@ -15,6 +15,8 @@
             color: #1f2937;
         }
 
+@include('partials.site-header-styles')
+
         /* Main wrapper */
         .container {
             width: min(1200px, 92%);
@@ -111,6 +113,8 @@
             padding: 12px 16px;
             cursor: pointer;
             font-weight: 700;
+            display: inline-block;
+            text-decoration: none;
         }
 
         .btn:hover {
@@ -168,6 +172,8 @@
     </style>
 </head>
 <body>
+    @include('partials.site-header')
+
     <div class="container">
         {{-- Page title --}}
         <h1 class="page-title">Laravel AI SDK - Media Features: Text to Speech</h1>
@@ -261,6 +267,14 @@
                             <source src="{{ session('tts_result.url') }}" type="audio/mpeg">
                             Your browser does not support the audio element.
                         </audio>
+
+                        <a
+                            class="btn"
+                            href="{{ session('tts_result.url') }}"
+                            download="{{ basename(session('tts_result.path')) }}"
+                        >
+                            Download Audio File
+                        </a>
 
                         <p class="small">Saved Path: {{ session('tts_result.path') }}</p>
                     </div>

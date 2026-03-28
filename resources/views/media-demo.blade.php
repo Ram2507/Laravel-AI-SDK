@@ -15,6 +15,8 @@
             color: #1f2937;
         }
 
+@include('partials.site-header-styles')
+
         /* Main wrapper */
         .container {
             width: min(1200px, 92%);
@@ -200,6 +202,8 @@
     </style>
 </head>
 <body>
+    @include('partials.site-header')
+
     <div class="container">
         {{-- Page title --}}
         <h1 class="page-title">Laravel AI SDK - Media Features Demo</h1>
